@@ -1,26 +1,5 @@
 /* Projects.css */
 
-.projects-container {
-  padding: 30px;
-  background: rgba(255, 255, 255, 0.03);
-  border-radius: 16px;
-}
-
-.projects-title {
-  font-size: 2.5rem;
-  /* text-4xl */
-  font-weight: 600;
-  color: #06b6d4;
-  /* cyan-400 */
-  margin-bottom: 0.5rem;
-}
-
-.projects-subtitle {
-  color: #9aa0a6;
-  /* text-gray-400 */
-  margin-bottom: 2.5rem;
-}
-
 .projects-grid {
   display: grid;
   gap: 24px;
@@ -38,57 +17,6 @@
   flex-direction: column;
 }
 
-.project-ss {
-  border-radius: 12px;
-  overflow: hidden;
-}
-
-.project-ss img {
-  width: 100%;
-  height: 200px;
-  object-fit: cover;
-  border-radius: 12px;
-}
-
-.project-content {
-  margin-top: 12px;
-}
-
-.project-title {
-  font-size: 18px;
-  color: #0ea5e9;
-  margin-bottom: 6px;
-}
-
-.project-desc {
-  font-size: 14px;
-  color: #bbb;
-  margin-bottom: 8px;
-  line-height: 1.6;
-}
-
-.project-tech {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  margin-bottom: 10px;
-}
-
-.tech-badge {
-  background: rgba(0, 255, 255, 0.05);
-  border: 1px solid rgba(0, 255, 255, 0.1);
-  padding: 3px 8px;
-  border-radius: 6px;
-  font-size: 12px;
-  color: #aaf;
-}
-
-.project-links {
-  display: flex;
-  justify-content: flex-end;
-  gap: 10px;
-}
-
 .btn {
   display: flex;
   align-items: center;
@@ -98,17 +26,6 @@
   font-size: 13px;
   text-decoration: none;
   cursor: pointer;
-}
-
-.code-btn {
-  background: rgba(255, 255, 255, 0.05);
-  color: #0ea5e9;
-  border: 1px solid rgba(0, 255, 255, 0.1);
-}
-
-.live-btn {
-  background: linear-gradient(90deg, #06b6d4, #0891b2);
-  color: #fff;
 }
 
 /* --- Inline Style Extraction Classes --- */
@@ -122,6 +39,7 @@
   display: grid;
   gap: 24px;
   grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  grid-auto-rows: 1fr;
 }
 
 .projects-inline-style-003 {
@@ -131,22 +49,32 @@
   padding: 16px;
   overflow: hidden;
   box-shadow: 0 0 20px rgba(0, 255, 255, 0.08);
+  height: 100%;
 }
 
-.projects-inline-style-004 {
+.project-card .projects-inline-style-004 {
   border-radius: 12px;
   overflow: hidden;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  flex-shrink: 0;
 }
 
 .projects-inline-style-005 {
   width: 100%;
-  height: 200px;
+  height: 100%;
   object-fit: cover;
+  object-position: center;
   border-radius: 12px;
+  display: block;
 }
 
 .projects-inline-style-006 {
   margin-top: 12px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
 }
 
 .projects-inline-style-007 {
@@ -182,6 +110,8 @@
   display: flex;
   justify-content: flex-end;
   gap: 10px;
+  flex-wrap: wrap;
+  margin-top: auto;
 }
 
 .projects-inline-style-012 {
@@ -209,47 +139,48 @@
   text-decoration: none;
 }
 
-/* responsive - width < 425px */
-@media (max-width: 425px) {
-  .projects-container {
+/* tablets and large phones */
+@media (max-width: 900px) {
+  .projects-inline-style-001 {
+    padding: 22px;
+  }
+
+  .projects-inline-style-002 {
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 18px;
+  }
+}
+
+/* mobile - width <= 480px */
+@media (max-width: 480px) {
+  .projects-inline-style-001 {
     padding: 16px;
   }
 
-  .projects-title {
-    font-size: 1.8rem;
-  }
-
-  .projects-subtitle {
-    font-size: 0.9rem;
-  }
-
-  .projects-grid {
+  .projects-inline-style-002 {
     grid-template-columns: 1fr;
     gap: 16px;
   }
 
-  .project-card {
+  .projects-inline-style-003 {
     padding: 12px;
   }
 
-  .project-ss img {
-    height: 160px;
-  }
-
-  .project-title {
+  .projects-inline-style-007 {
     font-size: 16px;
   }
 
-  .project-desc {
+  .projects-inline-style-008 {
     font-size: 13px;
   }
 
-  .tech-badge {
+  .projects-inline-style-010 {
     font-size: 11px;
     padding: 2px 6px;
   }
 
-  .btn {
+  .projects-inline-style-012,
+  .projects-inline-style-013 {
     font-size: 12px;
     padding: 5px 10px;
   }

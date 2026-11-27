@@ -12,9 +12,18 @@ const AboutMe = () => {
         <h2 className="about-inline-style-003">About Me</h2>
 
         {/* --- Description --- */}
-        <p className="about-inline-style-004">Hi, I'm <strong>SALMAN</strong> — an aspiring <strong>Web Developer</strong> and <strong>Frontend Enthusiast</strong> who loves turning ideas into responsive and interactive websites. I'm deeply fascinated by how modern web technologies like React, animations, and clean code can create exceptional user experiences.</p>
-        <p className="about-inline-style-005">Beyond code, I enjoy exploring <strong>Frontend design</strong>, experimenting with <strong>Framer Motion</strong> and interactive components, and finding ways to blend <strong>artistic creativity</strong> with <strong>technical precision</strong>. My goal is to build websites that not only perform flawlessly — but also inspire and engage users.</p>
-        <p><b>Oxford Software Institute</b> trained <b>Web Developer</b> with hands-on experience in React projects, Framer Motion animations, responsive design, and modern frontend technologies. Seeking internship opportunities to build impactful web solutions.</p>
+        <p className="about-inline-style-004">
+          Hi, I'm <strong>SALMAN ABBAS</strong> — a passionate <strong>Full Stack Web Developer</strong> who enjoys turning ideas into responsive, interactive, and user-friendly web applications.
+        </p>
+        <p className="about-inline-style-005">
+         Trained at <strong>Oxford Software Institute</strong>, I work with modern technologies including <strong>React.js, JavaScript, Node.js, Express.js, MongoDB, and MySQL</strong>. I enjoy developing complete web solutions, from building engaging frontend interfaces to creating backend APIs and managing databases.</p>
+        <p className="about-inline-style-004">
+          Beyond development, I explore <strong>UI design, Framer Motion, animations, SEO, website optimization, and deployment workflows</strong>. I also have practical knowledge of <strong>Git, GitHub, Hostinger hosting, domain management, Vercel, and CI/CD</strong>.
+        </p>
+
+        <p className="about-inline-style-004">
+          My goal is to continuously improve my development skills, collaborate with experienced developers, and build <strong>scalable, high-performance web applications</strong> that solve real-world problems. I'm currently looking for <strong>internship and entry-level Full Stack Developer opportunities</strong> where I can contribute, learn, and grow as a developer.
+        </p>
 
         {/* --- Education Section --- */}
         <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.8, duration: 0.8 }} className="about-inline-style-006">

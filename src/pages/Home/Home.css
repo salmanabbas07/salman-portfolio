@@ -69,11 +69,18 @@
   z-index: 1;
 }
 
+.profile-picture {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
 .profile-photo {
   width: 100%;
   height: 100%;
   object-fit: cover;
   border-radius: 50%;
+  display: block;
 }
 
 /* Info Section */
@@ -205,15 +212,27 @@
 }
 
 
-/* responsive - 450px to 900px */
-@media (min-width: 450px) and (max-width: 900px) {
+/* small laptops (901px to 1200px) */
+@media (min-width: 901px) and (max-width: 1200px) {
+  .home-info {
+    min-width: 0;
+  }
+
+  .typing-effect {
+    font-size: clamp(0.85rem, 1.35vw, 1.15rem);
+    max-width: 100%;
+  }
+}
+
+/* responsive - 481px to 900px */
+@media (min-width: 481px) and (max-width: 900px) {
   .home-top {
     flex-direction: column;
     align-items: center;
   }
 
   .photo-container {
-    flex: 0 0 300px;
+    flex: 0 0 auto;
   }
 
   .photo-frame {
@@ -227,19 +246,27 @@
   }
 
   .home-info {
+    min-width: 0;
+    width: 100%;
     max-width: 100%;
     text-align: center;
+    align-items: center;
   }
 
   .home-title {
     font-size: 2.5rem;
   }
+
+  .typing-effect {
+    display: none;
+  }
 }
 
-/* responsive - 300px to 450px */
-@media (min-width: 300px) and (max-width: 450px) {
+/* responsive - up to 480px */
+@media (max-width: 480px) {
   .home-section {
     padding: 2rem 1rem 1rem;
+    gap: 2rem;
   }
 
   .home-top {
@@ -249,7 +276,7 @@
   }
 
   .photo-container {
-    flex: 0 0 220px;
+    flex: 0 0 auto;
   }
 
   .photo-frame {
@@ -263,8 +290,11 @@
   }
 
   .home-info {
-    min-width: 100%;
+    min-width: 0;
+    width: 100%;
+    max-width: 100%;
     text-align: center;
+    align-items: center;
   }
 
   .home-title {
@@ -276,7 +306,7 @@
   }
 
   .typing-effect {
-    font-size: 1rem;
+    display: none;
   }
 
   .profession-tags {
@@ -285,11 +315,15 @@
 
   .info-cards {
     justify-content: center;
+    width: 100%;
   }
 
   .info-card {
     min-width: 140px;
+    max-width: 100%;
+    flex: 1 1 140px;
     padding: 10px 14px;
+    overflow-wrap: anywhere;
   }
 
   .quick-links-list {
@@ -299,9 +333,5 @@
   .quick-link-img {
     width: 40px;
     height: 40px;
-  }
-
-  .typing-effect {
-    display: none;
   }
 }

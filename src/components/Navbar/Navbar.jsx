@@ -101,6 +101,7 @@ export default function Navbar() {
           <button
             className="navbar-inline-style-010"
             onClick={() => setIsOpen(true)}
+            aria-label="Open navigation menu"
           >
             ☰
           </button>
@@ -120,6 +121,7 @@ export default function Navbar() {
             <button
               className="navbar-inline-style-012"
               onClick={() => setIsOpen(false)}
+              aria-label="Close navigation menu"
             >
               ✕
             </button>

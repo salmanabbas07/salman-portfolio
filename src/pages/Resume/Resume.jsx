@@ -2,6 +2,13 @@ import React from "react";
 import { motion } from "framer-motion";
 import "./Resume.css";
 
+const RESUME_SKILLS = ["JavaScript", "Node JS", "Express JS", "Tailwind CSS", "Bootstrap", "CSS Animation", "GitHub", "Redux-Toolkit", "React JS", "MySQL", "MongoDB", "Git", "Problem Solving", "Teamwork", "Adaptability", "Creativity", "Postman Tool", "Responsive Design", "HTML"];
+
+const RESUME_LINKS = [
+  { name: "💻 GitHub", link: "https://github.com/salmanabbas07" },
+  { name: "💼 LinkedIn", link: "https://www.linkedin.com/in/salman-abbas-3090413a8/" },
+];
+
 export default function Resume() {
   return (
     <section className="container resume-inline-style-001">
@@ -32,7 +39,7 @@ export default function Resume() {
           <motion.div whileHover={{ scale: 1.05 }} className="resume-inline-style-009">
             <strong className="resume-inline-style-010">Professional Summary:</strong>
             <p className="resume-inline-style-011">
-              Full Stack Web Developer trained at <strong>Oxford Software Institute.</strong> Proficient in <strong>React, Node.js, JavaScript, HTML, CSS, MongoDB & MySQL</strong>. Building complete web applications from <strong>frontend UI to backend APIs and databases.</strong> Experienced with <strong>Bootstrap, Tailwind CSS, responsive design,</strong> and modern web development.
+             Full Stack Web Developer trained at <strong>Oxford Software Institute</strong>, with hands-on experience in building <strong>responsive and SEO-friendly web applications</strong>. Skilled in <strong>React.js, JavaScript, Node.js, Express.js, MongoDB, MySQL, HTML & CSS</strong>. Experienced in developing <strong>REST APIs, interactive frontend interfaces, backend functionality, and database-driven applications</strong>. Proficient in <strong>Bootstrap, Tailwind CSS, Git, and GitHub</strong>, with practical knowledge of <strong>Hostinger hosting, domain management, Vercel deployment, and CI/CD workflows</strong>. Focused on writing clean, maintainable code and delivering reliable web solutions.
             </p>
           </motion.div>
         </motion.div>
@@ -71,7 +78,7 @@ export default function Resume() {
         <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 1 }} style={{ marginTop: 40 }}>
           <h4 className="resume-inline-style-013">⚙️ Skills</h4>
           <div className="resume-inline-style-016">
-            {["JavaScript", "Node JS", "Express JS", "Tailwind CSS", "Bootstrap", "CSS Animation", "GitHub", "Redux-Toolkit", "React JS", "MySQL", "MongoDB", "Git", "Problem Solving", "Teamwork", "Adaptability", "Creativity", "Postman Tool", "Responsive Design", "HTML"].map((skill) => (
+            {RESUME_SKILLS.map((skill) => (
               <motion.span key={skill} whileHover={{ scale: 1.1, backgroundColor: "rgba(0,180,255,0.3)" }} className="resume-inline-style-017">
                 {skill}
               </motion.span>
@@ -79,7 +86,7 @@ export default function Resume() {
           </div>
         </motion.div>
         <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 1.4 }} className="resume-inline-style-018">
-          {[{ name: "💻 GitHub", link: "https://github.com/salmanabbas07" }, { name: "💼 LinkedIn", link: "https://www.linkedin.com/in/salman-abbas-3090413a8/" }].map((site) => (
+          {RESUME_LINKS.map((site) => (
             <motion.a key={site.name} href={site.link} target="_blank" rel="noreferrer" whileHover={{ scale: 1.1, color: "#00b4ff" }} className="resume-inline-style-019">
               {site.name}
             </motion.a>
@@ -92,6 +99,7 @@ export default function Resume() {
           <iframe 
             src="/Resume_2026.pdf" 
             title="Resume" 
+            loading="lazy"
             className="resume-inline-style-021" 
           />
         </motion.div>

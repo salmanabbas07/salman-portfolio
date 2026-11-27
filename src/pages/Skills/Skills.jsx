@@ -119,42 +119,84 @@ export default function Skills() {
   useEffect(() => {
     const stage = stageRef.current;
     if (!stage) return;
-    const circles = Array.from(stage.querySelectorAll(".skill-circle"));
-    const rect = stage.getBoundingClientRect();
-    const placed = [];
 
-    const isOverlapping = (x, y, size) =>
-      placed.some((p) => {
-        const dx = p.x - x;
-        const dy = p.y - y;
-        return Math.sqrt(dx * dx + dy * dy) < p.size / 2 + size / 2 + 40;
+    let animations = [];
+    let lastWidth = 0;
+    let lastHeight = 0;
+
+    const layoutOrbs = () => {
+      const rect = stage.getBoundingClientRect();
+      if (!rect.width || !rect.height) return;
+      if (Math.abs(rect.width - lastWidth) < 2 && Math.abs(rect.height - lastHeight) < 2) {
+        return;
+      }
+      lastWidth = rect.width;
+      lastHeight = rect.height;
+
+      animations.forEach((anim) => anim.cancel());
+      animations = [];
+
+      const circles = Array.from(stage.querySelectorAll(".skill-circle"));
+      const pad = 8;
+      const gap = rect.width < 500 ? 6 : rect.width < 768 ? 14 : 32;
+      const placed = [];
+
+      const isOverlapping = (x, y, size) =>
+        placed.some((p) => {
+          const dx = p.x - x;
+          const dy = p.y - y;
+          return Math.sqrt(dx * dx + dy * dy) < p.size / 2 + size / 2 + gap;
+        });
+
+      circles.forEach((circle) => {
+        const size = circle.offsetWidth || 68;
+        const maxX = Math.max(pad, rect.width - size - pad);
+        const maxY = Math.max(pad, rect.height - size - pad);
+        let x = pad;
+        let y = pad;
+        let tries = 0;
+        do {
+          x = pad + Math.random() * Math.max(0, maxX - pad);
+          y = pad + Math.random() * Math.max(0, maxY - pad);
+          tries++;
+        } while (isOverlapping(x, y, size) && tries < 150);
+
+        placed.push({ x, y, size });
+        circle.style.left = `${x}px`;
+        circle.style.top = `${y}px`;
+
+        const driftRange = rect.width < 500 ? 18 : 40;
+        const rawDx = (Math.random() - 0.5) * 2 * driftRange;
+        const rawDy = (Math.random() - 0.5) * 2 * driftRange;
+        const dx = Math.max(pad - x, Math.min(maxX - x, rawDx));
+        const dy = Math.max(pad - y, Math.min(maxY - y, rawDy));
+
+        const anim = circle.animate(
+          [{ transform: "translate(0, 0)" }, { transform: `translate(${dx}px, ${dy}px)` }],
+          {
+            duration: 5000 + Math.random() * 2000,
+            direction: "alternate",
+            iterations: Infinity,
+            easing: "ease-in-out",
+          }
+        );
+        animations.push(anim);
       });
+    };
 
-    circles.forEach((circle) => {
-      const size = circle.offsetWidth;
-      let x, y, tries = 0;
-      do {
-        x = Math.random() * (rect.width - size - 20);
-        y = Math.random() * (rect.height - size - 20);
-        tries++;
-      } while (isOverlapping(x, y, size) && tries < 150);
+    layoutOrbs();
 
-      placed.push({ x, y, size });
-      circle.style.left = `${x}px`;
-      circle.style.top = `${y}px`;
+    const observer = typeof ResizeObserver !== "undefined"
+      ? new ResizeObserver(() => layoutOrbs())
+      : null;
+    if (observer) {
+      observer.observe(stage);
+    }
 
-      const dx = (Math.random() - 0.5) * 100;
-      const dy = (Math.random() - 0.5) * 100;
-      circle.animate(
-        [{ transform: "translate(0, 0)" }, { transform: `translate(${dx}px, ${dy}px)` }],
-        {
-          duration: 5000 + Math.random() * 2000,
-          direction: "alternate",
-          iterations: Infinity,
-          easing: "ease-in-out",
-        }
-      );
-    });
+    return () => {
+      if (observer) observer.disconnect();
+      animations.forEach((anim) => anim.cancel());
+    };
   }, []);
 
   return (
@@ -177,7 +219,7 @@ export default function Skills() {
       <motion.div className="skills-stage relative mx-auto mb-20 skills-inline-style-001" ref={stageRef} initial={{ opacity: 0, scale: 0.9 }} whileInView={{ opacity: 1, scale: 1 }} transition={{ duration: 1.2, ease: "easeOut" }}>
         {SKILLS.map((s, i) => (
           <motion.div key={s.name} className="skill-circle skills-inline-style-002" initial={{ opacity: 0, scale: 0 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: i * 0.08, duration: 0.6, ease: "easeOut" }} whileHover={{ scale: 1.3, boxShadow: "0 0 35px 10px rgba(0,255,255,0.6)", background: "rgba(0,255,255,0.12)" }}>
-            <motion.img src={s.logo} alt={s.name} className="skills-inline-style-003" whileHover={{ filter: "drop-shadow(0 0 12px rgba(0,255,255,0.9)) brightness(1.6)", rotate: [0, 6, -6, 0], transition: { duration: 0.5 } }} />
+            <motion.img src={s.logo} alt={s.name} width={50} height={50} loading="lazy" decoding="async" className="skills-inline-style-003" whileHover={{ filter: "drop-shadow(0 0 12px rgba(0,255,255,0.9)) brightness(1.6)", rotate: [0, 6, -6, 0], transition: { duration: 0.5 } }} />
             <span className="skills-inline-style-004">{s.name}</span>
           </motion.div>
         ))}
