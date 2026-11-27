@@ -19,15 +19,28 @@ const SKILLS = [
   { name: "Bootstrap", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/bootstrap/bootstrap-original.svg" },
   { name: "GitHub", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg" },
   { name: "Router", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/reactrouter/reactrouter-original.svg" },
-  { name: "Swiper", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/swiper/swiper-original.svg" },
+  { name: "Swiper", logo: "https://cdn.simpleicons.org/swiper/0080FF" },
   { name: "TypeScript", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/typescript/typescript-original.svg" },
   { name: "Next.js", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nextjs/nextjs-original.svg" },
   { name: "Socket.IO", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/socketio/socketio-original.svg" },
   { name: "MUI", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/materialui/materialui-original.svg" },
   { name: "Postman", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postman/postman-original.svg" },
   { name: "Vercel", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vercel/vercel-original.svg" },
+  { name: "PHP", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/php/php-original.svg" },
+  { name: "jQuery", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/jquery/jquery-original.svg" },
+  { name: "Figma", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/figma/figma-original.svg" },
+  { name: "Firebase", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/firebase/firebase-original.svg" },
+  { name: "NPM", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/npm/npm-original-wordmark.svg" },
+  { name: "Apache", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/apache/apache-original.svg" },
+  { name: "SQLite", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/sqlite/sqlite-original.svg" },
+  { name: "Linux", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/linux/linux-original.svg" },
+  // { name: "Hosting", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/apache/apache-original.svg" },
+  { name: "Hostinger", logo: "https://cdn.simpleicons.org/hostinger/673DE6" },
+  { name: "SEO", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/google/google-original.svg" },
 
 ];
+
+const DARK_LOGO_SKILLS = new Set(["Express", "GitHub", "Socket.IO", "Vercel", "Next.js", "Router"]);
 
 const ROWS = [
   [
@@ -120,74 +133,264 @@ export default function Skills() {
     const stage = stageRef.current;
     if (!stage) return;
 
-    let animations = [];
+    const GAP = 12;
+    const PAD = 6;
+    let rafId = null;
     let lastWidth = 0;
     let lastHeight = 0;
+    let bubbles = [];
+    let lastTime = 0;
 
-    const layoutOrbs = () => {
-      const rect = stage.getBoundingClientRect();
-      if (!rect.width || !rect.height) return;
-      if (Math.abs(rect.width - lastWidth) < 2 && Math.abs(rect.height - lastHeight) < 2) {
-        return;
-      }
-      lastWidth = rect.width;
-      lastHeight = rect.height;
-
-      animations.forEach((anim) => anim.cancel());
-      animations = [];
-
-      const circles = Array.from(stage.querySelectorAll(".skill-circle"));
-      const pad = 8;
-      const gap = rect.width < 500 ? 6 : rect.width < 768 ? 14 : 32;
-      const placed = [];
-
-      const isOverlapping = (x, y, size) =>
-        placed.some((p) => {
-          const dx = p.x - x;
-          const dy = p.y - y;
-          return Math.sqrt(dx * dx + dy * dy) < p.size / 2 + size / 2 + gap;
-        });
-
-      circles.forEach((circle) => {
-        const size = circle.offsetWidth || 68;
-        const maxX = Math.max(pad, rect.width - size - pad);
-        const maxY = Math.max(pad, rect.height - size - pad);
-        let x = pad;
-        let y = pad;
-        let tries = 0;
-        do {
-          x = pad + Math.random() * Math.max(0, maxX - pad);
-          y = pad + Math.random() * Math.max(0, maxY - pad);
-          tries++;
-        } while (isOverlapping(x, y, size) && tries < 150);
-
-        placed.push({ x, y, size });
-        circle.style.left = `${x}px`;
-        circle.style.top = `${y}px`;
-
-        const driftRange = rect.width < 500 ? 18 : 40;
-        const rawDx = (Math.random() - 0.5) * 2 * driftRange;
-        const rawDy = (Math.random() - 0.5) * 2 * driftRange;
-        const dx = Math.max(pad - x, Math.min(maxX - x, rawDx));
-        const dy = Math.max(pad - y, Math.min(maxY - y, rawDy));
-
-        const anim = circle.animate(
-          [{ transform: "translate(0, 0)" }, { transform: `translate(${dx}px, ${dy}px)` }],
-          {
-            duration: 5000 + Math.random() * 2000,
-            direction: "alternate",
-            iterations: Infinity,
-            easing: "ease-in-out",
-          }
-        );
-        animations.push(anim);
-      });
+    const clampPos = (b, maxX, maxY) => {
+      if (b.x < PAD) b.x = PAD;
+      else if (b.x > maxX) b.x = maxX;
+      if (b.y < PAD) b.y = PAD;
+      else if (b.y > maxY) b.y = maxY;
     };
 
-    layoutOrbs();
+    const normalizeSpeed = (b, minSpd, maxSpd) => {
+      const spd = Math.hypot(b.vx, b.vy);
+      if (spd < 0.001) {
+        const angle = Math.random() * Math.PI * 2;
+        b.vx = Math.cos(angle) * minSpd;
+        b.vy = Math.sin(angle) * minSpd;
+      } else if (spd < minSpd) {
+        const scale = minSpd / spd;
+        b.vx *= scale;
+        b.vy *= scale;
+      } else if (spd > maxSpd) {
+        const scale = maxSpd / spd;
+        b.vx *= scale;
+        b.vy *= scale;
+      }
+    };
+
+    const initBubbles = () => {
+      const width = stage.clientWidth;
+      const height = stage.clientHeight;
+      if (!width || !height) return;
+      if (Math.abs(width - lastWidth) < 2 && Math.abs(height - lastHeight) < 2) {
+        return;
+      }
+      lastWidth = width;
+      lastHeight = height;
+
+      if (rafId !== null) {
+        cancelAnimationFrame(rafId);
+        rafId = null;
+      }
+
+      const circles = Array.from(stage.querySelectorAll(".skill-circle"));
+      const placed = [];
+
+      const isValidPlacement = (cx, cy, r) =>
+        placed.every((p) => {
+          const dx = cx - (p.x + p.r);
+          const dy = cy - (p.y + p.r);
+          const minDist = r + p.r + GAP;
+          return dx * dx + dy * dy > minDist * minDist;
+        });
+
+      const baseSpeed = width < 500 ? 22 : 34;
+
+      bubbles = circles.map((circle) => {
+        const size = circle.offsetWidth || 56;
+        const r = size / 2;
+        const maxX = Math.max(PAD, width - size - PAD);
+        const maxY = Math.max(PAD, height - size - PAD);
+
+        let chosenX = null;
+        let chosenY = null;
+
+        for (let t = 0; t < 400; t++) {
+          const x = PAD + Math.random() * Math.max(0, maxX - PAD);
+          const y = PAD + Math.random() * Math.max(0, maxY - PAD);
+          if (isValidPlacement(x + r, y + r, r)) {
+            chosenX = x;
+            chosenY = y;
+            break;
+          }
+        }
+
+        if (chosenX === null) {
+          const step = Math.max(10, Math.floor((size + GAP) / 4));
+          const candidates = [];
+          for (let gx = PAD; gx <= maxX; gx += step) {
+            for (let gy = PAD; gy <= maxY; gy += step) {
+              candidates.push([gx, gy]);
+            }
+          }
+          for (let i = candidates.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [candidates[i], candidates[j]] = [candidates[j], candidates[i]];
+          }
+          for (const [gx, gy] of candidates) {
+            if (isValidPlacement(gx + r, gy + r, r)) {
+              chosenX = gx;
+              chosenY = gy;
+              break;
+            }
+          }
+        }
+
+        if (chosenX === null) {
+          chosenX = PAD + Math.random() * Math.max(0, maxX - PAD);
+          chosenY = PAD + Math.random() * Math.max(0, maxY - PAD);
+        }
+
+        const angle = Math.random() * Math.PI * 2;
+        const speed = baseSpeed * (0.75 + Math.random() * 0.5);
+        const bubble = {
+          el: circle,
+          x: chosenX,
+          y: chosenY,
+          r,
+          size,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+        };
+        placed.push(bubble);
+        return bubble;
+      });
+
+      for (let iter = 0; iter < 40; iter++) {
+        let moved = false;
+        for (let i = 0; i < bubbles.length; i++) {
+          const a = bubbles[i];
+          const maxXa = Math.max(PAD, width - a.size - PAD);
+          const maxYa = Math.max(PAD, height - a.size - PAD);
+          for (let j = i + 1; j < bubbles.length; j++) {
+            const b = bubbles[j];
+            const maxXb = Math.max(PAD, width - b.size - PAD);
+            const maxYb = Math.max(PAD, height - b.size - PAD);
+            const dx = (b.x + b.r) - (a.x + a.r);
+            const dy = (b.y + b.r) - (a.y + a.r);
+            const minDist = a.r + b.r + GAP + 0.5;
+            const distSq = dx * dx + dy * dy;
+            if (distSq < minDist * minDist) {
+              const dist = Math.sqrt(distSq);
+              const nx = dist > 0.0001 ? dx / dist : 1;
+              const ny = dist > 0.0001 ? dy / dist : 0;
+              const push = (minDist - dist) * 0.5;
+              a.x -= nx * push;
+              a.y -= ny * push;
+              b.x += nx * push;
+              b.y += ny * push;
+              clampPos(a, maxXa, maxYa);
+              clampPos(b, maxXb, maxYb);
+              moved = true;
+            }
+          }
+        }
+        if (!moved) break;
+      }
+
+      bubbles.forEach((b) => {
+        b.el.style.left = `${b.x.toFixed(2)}px`;
+        b.el.style.top = `${b.y.toFixed(2)}px`;
+      });
+
+      lastTime = performance.now();
+
+      const stepFrame = (now) => {
+        const dt = Math.min((now - lastTime) / 1000, 0.05);
+        lastTime = now;
+
+        const curW = stage.clientWidth;
+        const curH = stage.clientHeight;
+        const minSpd = curW < 500 ? 18 : 26;
+        const maxSpd = curW < 500 ? 36 : 52;
+
+        for (let i = 0; i < bubbles.length; i++) {
+          const b = bubbles[i];
+          const maxX = Math.max(PAD, curW - b.size - PAD);
+          const maxY = Math.max(PAD, curH - b.size - PAD);
+
+          b.x += b.vx * dt;
+          b.y += b.vy * dt;
+
+          if (b.x < PAD) {
+            b.x = PAD;
+            b.vx = Math.abs(b.vx);
+          } else if (b.x > maxX) {
+            b.x = maxX;
+            b.vx = -Math.abs(b.vx);
+          }
+
+          if (b.y < PAD) {
+            b.y = PAD;
+            b.vy = Math.abs(b.vy);
+          } else if (b.y > maxY) {
+            b.y = maxY;
+            b.vy = -Math.abs(b.vy);
+          }
+        }
+
+        for (let pass = 0; pass < 2; pass++) {
+          for (let i = 0; i < bubbles.length; i++) {
+            const a = bubbles[i];
+            const maxXa = Math.max(PAD, curW - a.size - PAD);
+            const maxYa = Math.max(PAD, curH - a.size - PAD);
+
+            for (let j = i + 1; j < bubbles.length; j++) {
+              const b = bubbles[j];
+              const maxXb = Math.max(PAD, curW - b.size - PAD);
+              const maxYb = Math.max(PAD, curH - b.size - PAD);
+
+              const dx = (b.x + b.r) - (a.x + a.r);
+              const dy = (b.y + b.r) - (a.y + a.r);
+              const minDist = a.r + b.r + GAP;
+              const distSq = dx * dx + dy * dy;
+
+              if (distSq < minDist * minDist) {
+                const dist = Math.sqrt(distSq);
+                const nx = dist > 0.0001 ? dx / dist : 1;
+                const ny = dist > 0.0001 ? dy / dist : 0;
+                const overlap = minDist - dist;
+                const push = overlap * 0.5;
+
+                a.x -= nx * push;
+                a.y -= ny * push;
+                b.x += nx * push;
+                b.y += ny * push;
+
+                clampPos(a, maxXa, maxYa);
+                clampPos(b, maxXb, maxYb);
+
+                if (pass === 0) {
+                  const rvx = b.vx - a.vx;
+                  const rvy = b.vy - a.vy;
+                  const velAlongNormal = rvx * nx + rvy * ny;
+                  if (velAlongNormal < 0) {
+                    a.vx += velAlongNormal * nx;
+                    a.vy += velAlongNormal * ny;
+                    b.vx -= velAlongNormal * nx;
+                    b.vy -= velAlongNormal * ny;
+                    normalizeSpeed(a, minSpd, maxSpd);
+                    normalizeSpeed(b, minSpd, maxSpd);
+                  }
+                }
+              }
+            }
+          }
+        }
+
+        for (let i = 0; i < bubbles.length; i++) {
+          const b = bubbles[i];
+          b.el.style.left = `${b.x.toFixed(2)}px`;
+          b.el.style.top = `${b.y.toFixed(2)}px`;
+        }
+
+        rafId = requestAnimationFrame(stepFrame);
+      };
+
+      rafId = requestAnimationFrame(stepFrame);
+    };
+
+    initBubbles();
 
     const observer = typeof ResizeObserver !== "undefined"
-      ? new ResizeObserver(() => layoutOrbs())
+      ? new ResizeObserver(() => initBubbles())
       : null;
     if (observer) {
       observer.observe(stage);
@@ -195,7 +398,7 @@ export default function Skills() {
 
     return () => {
       if (observer) observer.disconnect();
-      animations.forEach((anim) => anim.cancel());
+      if (rafId !== null) cancelAnimationFrame(rafId);
     };
   }, []);
 
@@ -219,7 +422,7 @@ export default function Skills() {
       <motion.div className="skills-stage relative mx-auto mb-20 skills-inline-style-001" ref={stageRef} initial={{ opacity: 0, scale: 0.9 }} whileInView={{ opacity: 1, scale: 1 }} transition={{ duration: 1.2, ease: "easeOut" }}>
         {SKILLS.map((s, i) => (
           <motion.div key={s.name} className="skill-circle skills-inline-style-002" initial={{ opacity: 0, scale: 0 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: i * 0.08, duration: 0.6, ease: "easeOut" }} whileHover={{ scale: 1.3, boxShadow: "0 0 35px 10px rgba(0,255,255,0.6)", background: "rgba(0,255,255,0.12)" }}>
-            <motion.img src={s.logo} alt={s.name} width={50} height={50} loading="lazy" decoding="async" className="skills-inline-style-003" whileHover={{ filter: "drop-shadow(0 0 12px rgba(0,255,255,0.9)) brightness(1.6)", rotate: [0, 6, -6, 0], transition: { duration: 0.5 } }} />
+            <motion.img src={s.logo} alt={s.name} width={50} height={50} loading="lazy" decoding="async" className={DARK_LOGO_SKILLS.has(s.name) ? "skills-inline-style-003 skill-logo-badge" : "skills-inline-style-003"} whileHover={{ filter: "drop-shadow(0 0 12px rgba(0,255,255,0.9)) brightness(1.6)", rotate: [0, 6, -6, 0], transition: { duration: 0.5 } }} />
             <span className="skills-inline-style-004">{s.name}</span>
           </motion.div>
         ))}
