@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import "./Certificates.css";
+import ImageWithSkeleton from "../../components/Skeleton/ImageWithSkeleton";
 
 // ✅ Certificates data (added URLs for View button)
 const CERTS = {
@@ -94,7 +95,15 @@ export default function Certificates() {
           <AnimatePresence>
             {CERTS[tab].map((c, idx) => (
               <motion.div key={`${tab}-${idx}`} className="cert card certs-inline-style-008" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -20 }} transition={{ duration: 0.4, delay: idx * 0.1 }} whileHover={{ scale: 1.03, boxShadow: "0 0 15px rgba(0, 123, 255, 0.4)" }}>
-                <img src={c.img} alt={c.title} className="certs-inline-style-009" />
+                {/* <img src={c.img} alt={c.title} className="certs-inline-style-009" /> */}
+
+                <ImageWithSkeleton
+                  src={c.img}
+                  alt={c.title}
+                  wrapperClassName="cert-img-wrap"
+                  className="certs-inline-style-009"
+                />
+
                 <strong className="certs-inline-style-010">{c.title}</strong>
                 <div className="muted certs-inline-style-011">{c.org} • {c.date}</div>
                 <div className="certs-inline-style-012">

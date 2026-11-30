@@ -83,6 +83,14 @@
   display: block;
 }
 
+/* Added: Circular skeleton overlay for profile photo */
+.photo-skeleton {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  z-index: 2;
+}
+
 /* Info Section */
 .home-info {
   flex: 1;

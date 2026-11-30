@@ -1,4 +1,7 @@
-import React from 'react'
+// Old: import React from 'react'
+// Added: Hooks and Skeleton.css for profile photo loading skeleton
+import React, { useEffect, useRef, useState } from 'react'
+import '../../components/Skeleton/Skeleton.css'
 import { motion } from 'framer-motion'
 import "./Home.css"
 
@@ -18,6 +21,16 @@ const INFO_CARDS = [
 ]
 
 export default function Home() {
+  // Added: State and ref to show skeleton until profile photo loads (including cached images)
+  const [photoLoaded, setPhotoLoaded] = useState(false)
+  const photoRef = useRef(null)
+
+  useEffect(() => {
+    if (photoRef.current && photoRef.current.complete && photoRef.current.naturalWidth > 0) {
+      setPhotoLoaded(true)
+    }
+  }, [])
+
   return (
     <section className="home-section">
       {/* Top Section: Photo + Info */}
@@ -26,9 +39,29 @@ export default function Home() {
         <motion.div initial={{ opacity: 0, x: -60 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 1 }} className="photo-container">
           <motion.div animate={{ rotate: [0, 360] }} transition={{ duration: 25, repeat: Infinity, ease: 'linear' }} className="photo-ring" />
           <motion.div animate={{ y: [0, -8, 0] }} transition={{ duration: 4, repeat: Infinity, ease: 'easeInOut' }} className="photo-frame">
+            {/* Added: Circular shimmer skeleton while profile photo loads */}
+            {!photoLoaded && <div className="skeleton photo-skeleton" aria-hidden="true" />}
             <picture className="profile-picture">
               <source srcSet="/dp.webp" type="image/webp" />
+              {/* Old img without skeleton:
               <motion.img src="/dp.jpeg" alt="Profile Photo" width={563} height={700} fetchPriority="high" decoding="async" initial={{ scale: 0.8, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} transition={{ duration: 1 }} className="profile-photo" />
+              */}
+              {/* Added: Profile photo with onLoad/onError handlers to hide skeleton */}
+              <motion.img
+                ref={photoRef}
+                src="/dp.jpeg"
+                alt="Profile Photo"
+                width={563}
+                height={700}
+                fetchPriority="high"
+                decoding="async"
+                onLoad={() => setPhotoLoaded(true)}
+                onError={() => setPhotoLoaded(true)}
+                initial={{ scale: 0.8, opacity: 0 }}
+                animate={{ scale: photoLoaded ? 1 : 0.8, opacity: photoLoaded ? 1 : 0 }}
+                transition={{ duration: 0.8 }}
+                className="profile-photo"
+              />
             </picture>
           </motion.div>
         </motion.div>

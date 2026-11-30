@@ -1,0 +1,541 @@
+/* =========================================================
+   COMMON SKELETON ANIMATION (Sabhi skeletons me yahi shimmer effect chalega)
+   ========================================================= */
+.skeleton {
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.04) 25%,
+    rgba(255, 255, 255, 0.11) 50%,
+    rgba(255, 255, 255, 0.04) 75%
+  );
+  background-size: 200% 100%;
+  animation: skeleton-shimmer 1.4s ease-in-out infinite;
+  border-radius: 10px;
+}
+
+@keyframes skeleton-shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+/* =========================================================
+   IMAGE SKELETON WRAPPER (Projects & Certificates ki photos ke liye)
+   ========================================================= */
+.img-skeleton-wrap {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: inherit;
+}
+
+.img-skeleton-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  border-radius: inherit;
+}
+
+/* Reusable text / pill / button lines */
+.sk-line {
+  height: 14px;
+  border-radius: 8px;
+}
+
+.sk-title {
+  width: 220px;
+  max-width: 80%;
+  height: 32px;
+}
+
+.sk-subtitle {
+  width: 380px;
+  max-width: 90%;
+  height: 16px;
+}
+
+/* =========================================================
+   1. HOME PAGE SKELETON (Home.css jaisa layout)
+   ========================================================= */
+.sk-home-section {
+  min-height: 100vh;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 3rem;
+  padding: 3rem 2rem 1rem;
+}
+
+.sk-home-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-evenly;
+  width: 100%;
+  max-width: 1250px;
+  flex-wrap: wrap;
+  gap: 2rem;
+}
+
+.sk-home-photo {
+  width: 300px;
+  height: 300px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.sk-home-info {
+  flex: 1;
+  min-width: 320px;
+  max-width: 700px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.sk-home-heading {
+  width: 75%;
+  height: 46px;
+}
+
+.sk-home-typing {
+  width: 85%;
+  height: 20px;
+}
+
+.sk-home-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+  margin-top: 0.4rem;
+}
+
+.sk-home-tag {
+  width: 150px;
+  height: 36px;
+  border-radius: 20px;
+}
+
+.sk-home-cards {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-top: 0.4rem;
+}
+
+.sk-home-card {
+  width: 185px;
+  height: 68px;
+  border-radius: 12px;
+}
+
+.sk-home-quick {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+.sk-home-quick-title {
+  width: 170px;
+  height: 24px;
+}
+
+.sk-home-quick-icons {
+  display: flex;
+  gap: 22px;
+  justify-content: center;
+}
+
+.sk-circle-50 {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+}
+
+/* =========================================================
+   2. PROJECTS PAGE SKELETON (Projects.css jaisa layout)
+   ========================================================= */
+.page-skeleton-card {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.page-skeleton-item {
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 16px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.page-skeleton-thumb {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 12px;
+}
+
+.sk-project-tags {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.sk-project-tag {
+  width: 68px;
+  height: 24px;
+  border-radius: 6px;
+}
+
+.sk-project-btns {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: auto;
+}
+
+.sk-btn-sm {
+  width: 72px;
+  height: 30px;
+  border-radius: 8px;
+}
+
+/* =========================================================
+   3. SKILLS PAGE SKELETON (Skills.css jaisa layout)
+   ========================================================= */
+.sk-skills-wrap {
+  width: 100%;
+  padding: 20px 0 50px;
+}
+
+.sk-skills-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 24px;
+  padding: 0 20px;
+}
+
+.sk-skills-divider {
+  width: 110px;
+  height: 4px;
+}
+
+.sk-skills-stage {
+  width: 90%;
+  max-width: 1200px;
+  height: 450px;
+  margin: 20px auto 50px;
+  border-radius: 25px;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  padding: 32px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 28px;
+  overflow: hidden;
+}
+
+.sk-skill-orb {
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+}
+
+.sk-skills-row {
+  display: flex;
+  justify-content: center;
+  gap: 32px;
+  flex-wrap: wrap;
+  padding: 0 20px;
+}
+
+.sk-skill-box {
+  width: 300px;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 12px;
+  padding: 18px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* =========================================================
+   4. CERTIFICATES PAGE SKELETON (Certificates.css jaisa layout)
+   ========================================================= */
+.sk-cert-panel {
+  background: #111;
+  border-radius: 12px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.sk-cert-tabs {
+  display: flex;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+.sk-cert-tab {
+  width: 82px;
+  height: 36px;
+  border-radius: 8px;
+}
+
+.sk-cert-grid {
+  margin-top: 14px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 20px;
+}
+
+.sk-cert-card {
+  background: #1a1a1a;
+  border-radius: 12px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.sk-cert-img {
+  width: 100%;
+  height: 160px;
+  border-radius: 10px;
+}
+
+/* =========================================================
+   5. RESUME PAGE SKELETON (Resume.css jaisa layout)
+   ========================================================= */
+.sk-resume-panel {
+  background: #0b0b0b;
+  border-radius: 16px;
+  padding: 40px 30px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.sk-resume-top {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 20px;
+  background: rgba(255, 255, 255, 0.03);
+  padding: 24px 20px;
+  border-radius: 12px;
+}
+
+.sk-resume-left {
+  flex: 1;
+  min-width: 220px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.sk-resume-summary {
+  width: 610px;
+  max-width: 100%;
+  height: 130px;
+  border-radius: 12px;
+}
+
+.sk-resume-box {
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+  padding: 20px 24px;
+  background: rgba(255, 255, 255, 0.02);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.sk-resume-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.sk-resume-pill {
+  width: 92px;
+  height: 30px;
+  border-radius: 8px;
+}
+
+/* =========================================================
+   6. ABOUT PAGE SKELETON (About.css jaisa layout)
+   ========================================================= */
+.sk-about-wrap {
+  min-height: 100vh;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  padding: 3rem 1rem;
+}
+
+.sk-about-panel {
+  width: 100%;
+  max-width: 1100px;
+  background: rgba(255, 255, 255, 0.04);
+  padding: 3rem 3.5rem;
+  border-radius: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.sk-about-edu-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+  margin-top: 12px;
+}
+
+.sk-about-edu-card {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 14px;
+  padding: 1.5rem 2rem;
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+}
+
+.sk-about-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 10px;
+  flex-shrink: 0;
+}
+
+.sk-about-edu-lines {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* =========================================================
+   7. CONTACT PAGE SKELETON (Contact.css jaisa layout)
+   ========================================================= */
+.sk-contact-wrap {
+  min-height: 100vh;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 3.5rem 1.5rem 4rem;
+  gap: 18px;
+}
+
+.sk-contact-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 25px;
+  margin: 10px 0 14px;
+}
+
+.sk-circle-60 {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+}
+
+.sk-contact-form {
+  width: 100%;
+  max-width: 500px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.sk-input {
+  width: 100%;
+  height: 44px;
+  border-radius: 8px;
+}
+
+.sk-textarea {
+  width: 100%;
+  height: 128px;
+  border-radius: 8px;
+}
+
+.sk-submit-btn {
+  width: 100%;
+  height: 44px;
+  border-radius: 8px;
+}
+
+/* =========================================================
+   RESPONSIVE RULES (Mobile aur tablet par layout match ke liye)
+   ========================================================= */
+@media (max-width: 900px) {
+  .sk-home-top {
+    flex-direction: column;
+  }
+
+  .sk-home-info {
+    min-width: 0;
+    width: 100%;
+    align-items: center;
+  }
+
+  .sk-home-typing {
+    display: none;
+  }
+
+  .sk-home-tags,
+  .sk-home-cards {
+    justify-content: center;
+  }
+
+  .sk-about-panel {
+    padding: 2rem 1.5rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .sk-home-photo {
+    width: 200px;
+    height: 200px;
+  }
+
+  .sk-skills-stage {
+    height: 320px;
+    padding: 18px;
+    gap: 16px;
+  }
+
+  .sk-about-edu-card {
+    padding: 1rem 1.2rem;
+  }
+
+  .sk-circle-60 {
+    width: 50px;
+    height: 50px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skeleton {
+    animation: none;
+  }
+}

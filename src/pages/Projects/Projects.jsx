@@ -1,6 +1,7 @@
 import React from 'react'
 import { motion } from 'framer-motion'
 import { Github, ExternalLink } from 'lucide-react'
+import ImageWithSkeleton from '../../components/Skeleton/ImageWithSkeleton'
 import './Projects.css'
 
 const PROJECTS = [
@@ -116,9 +117,23 @@ export default function Projects() {
         <div className="projects-grid projects-inline-style-002">
           {PROJECTS.map((p, idx) => (
             <motion.div key={p.title} className="project-card projects-inline-style-003" initial={{ opacity: 0, y: 20, scale: 0.95 }} whileInView={{ opacity: 1, y: 0, scale: 1 }} transition={{ duration: 0.4, delay: idx * 0.15 }} whileHover={{ scale: 1.03 }} viewport={{ once: true }}>
+
               <motion.div className="ss projects-inline-style-004" whileHover={{ scale: 1.05 }}>
-                <img src={p.ss} alt={p.title} width={p.width} height={p.height} loading="lazy" decoding="async" className="projects-inline-style-005" />
+                {/* <img src={p.ss} alt={p.title} width={p.width} height={p.height} loading="lazy" decoding="async" className="projects-inline-style-005" /> */}
+
+                <ImageWithSkeleton
+                  src={p.ss}
+                  alt={p.title}
+                  width={p.width}
+                  height={p.height}
+                  loading="lazy"
+                  decoding="async"
+                  wrapperClassName="projects-skeleton-wrap"
+                  className="projects-inline-style-005"
+                />
+
               </motion.div>
+              
               <div className="projects-inline-style-006">
                 <h3 className="projects-inline-style-007">{p.title}</h3>
                 <p className="projects-inline-style-008">{p.desc}</p>
