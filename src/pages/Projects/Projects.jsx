@@ -34,49 +34,8 @@ const PROJECTS = [
     live: 'https://healthcare-frontend-website.vercel.app/',
     code: 'https://github.com/salmanabbas07/Healthcare_Frontend_website'
   },
-  {
-    title: '📝 Contact Management System',
-    desc: 'Interactive TODO web application built with HTML, CSS, and JavaScript featuring user-friendly interface and responsive design.',
-    ss: '/project/one.webp',
-    width: 1280,
-    height: 600,
-    tech: ['HTML', 'CSS', 'JavaScript'],
-    live: 'https://contact-management-system-iota-tawny.vercel.app/',
-    code: 'https://github.com/salmanabbas07/contact-management-system'
-  },
-  {
-    title: '📇 Info Card Generator',
-    desc: 'Interactive address card maker with modern design, copy-to-clipboard, download PDF, and responsive preview using Javascript.',
-    ss: '/project/maker-card.webp',
-    width: 996,
-    height: 560,
-    tech: ['HTML', 'CSS', 'JavaScript'],
-    live: 'https://card-maker-inky.vercel.app/',
-    code: 'https://github.com/salmanabbas07/card-maker'
-  },
-  {
-    title: '💼 Portfolio Website',
-    desc: 'A modern and responsive portfolio built with React and Framer Motion, showcasing projects, skills, and achievements with smooth animations and interactive UI.',
-    ss: '/project/portfolio.webp',
-    width: 1280,
-    height: 720,
-    tech: ['React', 'Framer Motion', 'Tailwind CSS'],
-    live: 'https://salman-portfolio-three.vercel.app/',
-    code: 'https://github.com/salmanabbas07/salman-portfolio'
-  },
 
-  {
-    title: '🧮 Calculator',
-    desc: 'A simple and responsive calculator built with HTML, JavaScript, and Custom CSS. It performs basic arithmetic operations with a clean interface and smooth user experience.',
-    ss: '/project/calcc.webp',
-    width: 1280,
-    height: 720,
-    tech: ['HTML', 'JavaScript', 'Custom CSS'],
-    live: 'https://calculator-kappa-ten-51.vercel.app/',
-    code: 'https://github.com/salmanabbas07/Calculator'
-  },
-
-  {
+    {
     title: '🛒 ElectraX',
     desc: 'A full-stack MERN e-commerce platform built to simulate a real-world online shopping experience, featuring dynamic product listings, search filters, and responsive design.',
     ss: '/project/ElectraX_img.webp',
@@ -98,6 +57,53 @@ const PROJECTS = [
     live: 'https://react-socketio-chat.vercel.app/',
     code: 'https://github.com/salmanabbas07/react-socketio-chat'
   },
+
+    {
+    title: '💼 Portfolio Website',
+    desc: 'A modern and responsive portfolio built with React and Framer Motion, showcasing projects, skills, and achievements with smooth animations and interactive UI.',
+    ss: '/project/portfolio.webp',
+    width: 1280,
+    height: 720,
+    tech: ['React', 'Framer Motion', 'Tailwind CSS'],
+    live: 'https://salman-portfolio-three.vercel.app/',
+    code: 'https://github.com/salmanabbas07/salman-portfolio'
+  },
+
+
+  {
+    title: '📝 Contact Management System',
+    desc: 'Interactive TODO web application built with HTML, CSS, and JavaScript featuring user-friendly interface and responsive design.',
+    ss: '/project/one.webp',
+    width: 1280,
+    height: 600,
+    tech: ['HTML', 'CSS', 'JavaScript'],
+    live: 'https://contact-management-system-iota-tawny.vercel.app/',
+    code: 'https://github.com/salmanabbas07/contact-management-system'
+  },
+  {
+    title: '📇 Info Card Generator',
+    desc: 'Interactive address card maker with modern design, copy-to-clipboard, download PDF, and responsive preview using Javascript.',
+    ss: '/project/maker-card.webp',
+    width: 996,
+    height: 560,
+    tech: ['HTML', 'CSS', 'JavaScript'],
+    live: 'https://card-maker-inky.vercel.app/',
+    code: 'https://github.com/salmanabbas07/card-maker'
+  },
+
+
+  {
+    title: '🧮 Calculator',
+    desc: 'A simple and responsive calculator built with HTML, JavaScript, and Custom CSS. It performs basic arithmetic operations with a clean interface and smooth user experience.',
+    ss: '/project/calcc.webp',
+    width: 1280,
+    height: 720,
+    tech: ['HTML', 'JavaScript', 'Custom CSS'],
+    live: 'https://calculator-kappa-ten-51.vercel.app/',
+    code: 'https://github.com/salmanabbas07/Calculator'
+  },
+
+
 
 
 
